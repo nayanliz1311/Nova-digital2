@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA DIGITAL | Website Development</title>
+<meta name="author" content="Nayan">
+<meta name="description" content="NOVA DIGITAL builds fast, modern websites for businesses. Tell us about your project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading">
+<div id="loader" aria-hidden="true"><div>
+  <svg viewBox="0 0 40 40" fill="none"><path d="M20 2 36 11v18L20 38 4 29V11z" stroke="#35e0ff" stroke-width="2.2"/><path d="M13 28V12l14 16V12" stroke="#8b5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <p id="pct">0%</p>
+</div></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<canvas id="code3d" aria-hidden="true"></canvas>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<!-- ================= NAVIGATION ================= -->
+<header id="header">
+  <nav class="container">
+    <a href="#home" class="logo" aria-label="NOVA DIGITAL home">
+      <!-- Logo: replace this SVG with your own logo any time -->
+      <svg viewBox="0 0 40 40" fill="none">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#35e0ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs>
+        <path d="M20 2 36 11v18L20 38 4 29V11z" stroke="url(#lg)" stroke-width="2.2"/>
+        <path d="M13 28V12l14 16V12" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      NOVA <span>DIGITAL</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Start a project</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section id="home">
+  <div class="float ring"></div><div class="float square"></div><div class="float dot"></div>
+  <div class="container hero">
+    <div>
+      <h1>We build websites that make your business <span class="grad-text">stand out.</span></h1>
+      <p>NOVA DIGITAL designs and develops fast, modern websites for businesses and brands. Tell us your idea and we will turn it into a site your customers remember.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start your project</a>
+        <a href="#services" class="btn btn-ghost">See our services</a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="code-panel"><div class="dots"><i></i><i></i><i></i><span>site.js</span></div><pre id="codeType"></pre></div>
+      <div class="window">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="bar hl"></div><div class="bar s"></div><div class="bar xs"></div>
+        <div class="blocks"><div></div><div></div><div></div><div></div></div>
+      </div>
+      <div class="chip a">Fast loading</div>
+      <div class="chip b">Mobile ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container about">
+    <div class="reveal">
+      <h2 class="section-title">About NOVA DIGITAL</h2>
+      <p>We are a web development studio focused on one thing: building clean, quick and good-looking websites that help businesses get customers.</p>
+      <p>You tell us what you need. We handle the design, the code and the launch, and we keep you updated at every step.</p>
+    </div>
+    <!-- Edit these numbers to match your real work -->
+    <div class="stats reveal">
+      <div class="stat"><b>100%</b><span>Mobile friendly</span></div>
+      <div class="stat"><b>24h</b><span>Reply time</span></div>
+      <div class="stat"><b>1:1</b><span>Direct contact with your developer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Our services</h2>
+    <p class="section-sub reveal">Everything you need to get online and look professional.</p>
+    <!-- To add a service: copy one <div class="card"> block and edit it -->
+    <div class="cards">
+      <div class="card reveal"><div class="icon">&#9670;</div><h3>Business websites</h3><p>Clear, professional sites that show who you are and what you offer.</p></div>
+      <div class="card reveal"><div class="icon">&#9881;</div><h3>Custom web apps</h3><p>Booking systems, dashboards and tools built around how you work.</p></div>
+      <div class="card reveal"><div class="icon">&#9632;</div><h3>Online stores</h3><p>Shops with product pages, carts and checkout that are easy to use.</p></div>
+      <div class="card reveal"><div class="icon">&#9733;</div><h3>Redesign and fixes</h3><p>Make an old site faster, better looking and easier on phones.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOWREEL (opens on scroll) ================= -->
+<section class="reel" id="reel" aria-label="Showreel">
+  <div class="reel-frame" id="reelFrame">
+    <div>
+      <h2>The web, <span class="grad-text">rebuilt</span> for what comes next.</h2>
+      <p>Fast pages, smooth motion and clean code, made to feel like the future from the first second.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container contact">
+    <div class="contact-info reveal">
+      <h2 class="section-title">Tell us about your project</h2>
+      <p>Fill in the form and your message goes straight to our inbox. We reply within 24 hours with questions or a plan.</p>
+    </div>
+
+    <form id="contactForm" class="reveal" novalidate>
+      <label>Your name
+        <input type="text" name="name" placeholder="Your full name" required>
+      </label>
+      <label>Your email
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </label>
+      <label>What do you need?
+        <select name="project_type">
+          <option>Business website</option>
+          <option>Online store</option>
+          <option>Custom web app</option>
+          <option>Redesign of existing site</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Project details
+        <textarea name="message" placeholder="Describe your project, deadline and budget if you have one." required></textarea>
+      </label>
+      <!-- Spam trap: real people never see or fill this -->
+      <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn btn-primary" id="sendBtn"><span class="lbl">Send message</span><svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">&copy; <span id="year"></span> NOVA DIGITAL. All rights reserved.
+    <p class="credit">Created by <b>Nayan</b></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

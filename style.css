@@ -1,0 +1,228 @@
+/* =====================================================
+   1. THEME  -  change colors and fonts here
+   ===================================================== */
+:root{
+  --bg:#070914;          /* page background */
+  --bg-soft:#0e1226;     /* cards */
+  --line:rgba(255,255,255,.09);
+  --text:#e9ecff;
+  --muted:#9aa3c7;
+  --cyan:#35e0ff;        /* main accent */
+  --violet:#8b5cff;      /* second accent */
+  --grad:linear-gradient(135deg,var(--cyan),var(--violet));
+  --font-head:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Outfit',system-ui,sans-serif;
+}
+
+/* =====================================================
+   2. BASE
+   ===================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1.05rem;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-head);line-height:1.15}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,92%);margin-inline:auto}
+section{padding:6rem 0;position:relative}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.section-title{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.8rem}
+.section-sub{color:var(--muted);max-width:560px;margin-bottom:3rem}
+
+.btn{display:inline-block;padding:.9rem 1.8rem;border-radius:50px;font-weight:600;border:0;cursor:pointer;font:600 1rem var(--font-body);transition:transform .25s,box-shadow .25s}
+.btn-primary{background:var(--grad);color:#05060f;box-shadow:0 0 30px rgba(53,224,255,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 45px rgba(139,92,255,.55)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--cyan);transform:translateY(-3px)}
+
+/* =====================================================
+   3. BACKGROUND GLOW + FLOATING SHAPES
+   ===================================================== */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.orb.one{width:420px;height:420px;background:var(--violet);top:-100px;left:-100px}
+.orb.two{width:380px;height:380px;background:var(--cyan);bottom:-120px;right:-80px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+
+.float{position:absolute;pointer-events:none;border:1px solid rgba(53,224,255,.35);animation:float 7s ease-in-out infinite}
+.float.ring{width:90px;height:90px;border-radius:50%;top:18%;right:8%}
+.float.square{width:60px;height:60px;border-radius:14px;border-color:rgba(139,92,255,.5);bottom:14%;left:6%;animation-delay:-3s;animation-duration:9s}
+.float.dot{width:16px;height:16px;border-radius:50%;background:var(--cyan);border:0;top:30%;left:12%;animation-delay:-1s;box-shadow:0 0 20px var(--cyan)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(18deg)}}
+
+/* =====================================================
+   4. NAVIGATION
+   ===================================================== */
+header{position:fixed;top:0;left:0;width:100%;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,9,20,.8);backdrop-filter:blur(14px);border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:.6rem;font:700 1.25rem var(--font-head);letter-spacing:.04em}
+.logo svg{width:34px;height:34px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{padding:.55rem 1.3rem}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+/* =====================================================
+   5. HOME (hero)
+   ===================================================== */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1.2rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p{color:var(--muted);max-width:520px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* hero visual: floating browser window */
+.visual{position:relative;height:380px}
+.window{position:absolute;inset:30px 10px 30px 10px;background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(139,92,255,.2);animation:float 8s ease-in-out infinite}
+.window .dots{display:flex;gap:6px;margin-bottom:1rem}
+.window .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.window .bar{height:12px;border-radius:6px;background:var(--line);margin-bottom:.7rem}
+.window .bar.hl{background:var(--grad);width:60%}
+.window .bar.s{width:80%}.window .bar.xs{width:45%}
+.window .blocks{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.2rem}
+.window .blocks div{height:70px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.chip{position:absolute;padding:.6rem 1rem;background:rgba(14,18,38,.9);border:1px solid var(--line);border-radius:12px;font:500 .85rem var(--font-head);backdrop-filter:blur(8px);animation:float 6s ease-in-out infinite}
+.chip.a{top:0;right:0;color:var(--cyan)}
+.chip.b{bottom:10px;left:-10px;color:var(--violet);animation-delay:-2.5s}
+
+/* =====================================================
+   6. ABOUT
+   ===================================================== */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.about p{color:var(--muted);margin-bottom:1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.stat b{display:block;font:700 2rem var(--font-head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.95rem}
+
+/* =====================================================
+   7. SERVICES
+   ===================================================== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.card{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:2rem;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);border-color:rgba(53,224,255,.5);box-shadow:0 20px 50px rgba(53,224,255,.1)}
+.card .icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#05060f;font-size:1.4rem;margin-bottom:1.2rem}
+.card h3{margin-bottom:.5rem;font-size:1.25rem}
+.card p{color:var(--muted);font-size:.98rem}
+
+/* =====================================================
+   8. CONTACT
+   ===================================================== */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
+.contact-info p{color:var(--muted)}
+form{background:var(--bg-soft);border:1px solid var(--line);border-radius:20px;padding:2rem;display:grid;gap:1.1rem}
+label{font-size:.9rem;color:var(--muted);display:grid;gap:.4rem}
+input,select,textarea{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit}
+select option{background:var(--bg-soft)}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,224,255,.15)}
+.hidden-field{display:none}
+#formStatus{min-height:1.4rem;font-size:.95rem}
+#formStatus.ok{color:#4dffa6}
+#formStatus.err{color:#ff7a8a}
+
+/* =====================================================
+   9. FOOTER
+   ===================================================== */
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* =====================================================
+   10. SCROLL REVEAL (add class="reveal" to anything)
+   ===================================================== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* =====================================================
+   11. RESPONSIVE
+   ===================================================== */
+@media(max-width:860px){
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .visual{height:300px}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .nav-links{position:absolute;top:70px;left:0;width:100%;flex-direction:column;gap:0;background:rgba(7,9,20,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+  .nav-links.open{max-height:300px}
+  .nav-links a{display:block;padding:1rem 4%}
+  section{padding:4.5rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* =====================================================
+   12. FUTURISTIC LAYER  (loader, grid floor, neon trail, 3D tilt, HUD cards, showreel)
+   ===================================================== */
+body.loading{overflow:hidden}
+#loader{position:fixed;inset:0;background:#05060f;z-index:100;display:grid;place-items:center;text-align:center;transition:opacity .3s}
+#loader.off{opacity:0;pointer-events:none}
+#loader svg{width:72px;animation:pulse 1.2s ease-in-out infinite}
+#loader p{margin-top:1rem;font:500 .95rem var(--font-head);letter-spacing:.2em;color:var(--cyan)}
+@keyframes pulse{50%{transform:scale(1.15);filter:drop-shadow(0 0 18px var(--cyan))}}
+#wipe{position:fixed;inset:0;width:100%;height:100%;z-index:99;pointer-events:none}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;mix-blend-mode:screen}
+
+.grid-floor{position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(53,224,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,255,.22) 1px,transparent 1px);
+  background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:gridmove 3s linear infinite}
+@keyframes gridmove{to{background-position:0 60px}}
+
+/* hero window: 3D tilt toward the pointer + scan line */
+.visual{perspective:1000px}
+@keyframes lift{50%{translate:0 -22px}}
+.window{overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:lift 8s ease-in-out infinite}
+.window::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.8;animation:scan 3.5s linear infinite}
+@keyframes scan{to{top:100%}}
+
+/* HUD corner marks + pointer spotlight on cards */
+.card,.stat{position:relative;overflow:hidden}
+.card::before,.stat::before{content:"";position:absolute;top:10px;right:10px;width:14px;height:14px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);opacity:.7}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(53,224,255,.16),transparent 60%)}
+.card:hover::after{opacity:1}
+
+/* showreel: frame opens up as you scroll */
+.reel{height:150vh;padding:0}
+.reel-frame{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;padding:0 6%;
+  background:radial-gradient(circle at 30% 30%,rgba(139,92,255,.55),transparent 55%),radial-gradient(circle at 70% 70%,rgba(53,224,255,.45),transparent 55%),#05060f;
+  clip-path:inset(var(--c,28%) var(--c,28%) var(--c,28%) var(--c,28%) round 28px)}
+.reel-frame h2{font-size:clamp(2rem,6vw,4.8rem);max-width:15ch;margin:0 auto 1rem}
+.reel-frame p{color:var(--muted);max-width:460px;margin:0 auto}
+@media(max-width:860px){.grid-floor{height:40vh}}
+
+/* send button: paper plane launch, progress line, particle burst */
+#sendBtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-width:190px}
+#sendBtn .plane{position:absolute;left:-30px;width:22px;height:22px;opacity:0}
+#sendBtn.launch .lbl{animation:lblout .3s forwards}
+#sendBtn.launch .plane{animation:fly 1s cubic-bezier(.5,0,.8,.4) forwards}
+#sendBtn.launch::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:left;animation:fillbar 1.2s linear forwards}
+@keyframes lblout{to{opacity:0;transform:translateY(-12px)}}
+@keyframes fly{from{left:-30px;opacity:1}to{left:calc(100% + 30px);opacity:1;transform:translateY(-8px) rotate(-8deg)}}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#sendBtn.done{background:linear-gradient(135deg,#4dffa6,#35e0ff);box-shadow:0 0 45px rgba(77,255,166,.6)}
+#sendBtn.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* 3D CODE BACKGROUND + floating code panel */
+#code3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(7,9,20,.78) 100%)}
+.code-panel{position:absolute;z-index:2;top:-30px;left:-20px;width:250px;padding:.8rem 1rem;border-radius:14px;background:rgba(10,14,32,.72);backdrop-filter:blur(10px);border:1px solid rgba(53,224,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(53,224,255,.18);transform:translateZ(60px) rotateY(18deg) rotateX(4deg);font:500 .78rem/1.6 ui-monospace,Menlo,Consolas,monospace;animation:lift 7s ease-in-out infinite reverse}
+.code-panel .dots{display:flex;gap:6px;align-items:center;margin-bottom:.5rem}
+.code-panel .dots i{width:8px;height:8px;border-radius:50%;background:#ff5f7a}
+.code-panel .dots i:nth-child(2){background:#ffc857}
+.code-panel .dots i:nth-child(3){background:#4dffa6}
+.code-panel .dots span{margin-left:auto;color:var(--muted);font-size:.7rem}
+.code-panel pre{white-space:pre;color:#c9d2ff;min-height:9.6em}
+.code-panel pre::after{content:"";display:inline-block;width:7px;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+#codeType i{font-style:normal}
+#codeType i.s{color:#4dffa6}#codeType i.k{color:#b69bff}#codeType i.f{color:#35e0ff}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.code-panel{display:none}}
+
+/* creator credit */
+.credit{margin-top:.5rem;font-size:.8rem;color:var(--muted)}
+.credit b{font-weight:500;color:var(--cyan)}
